@@ -98,7 +98,15 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({ className }) => {
         
         <div>
           <Label htmlFor="category" className="block text-sm font-medium text-gray-700 mb-1">Category</Label>
-          <Select onValueChange={(value) => register('category').onChange({ target: { value } })}>
+          <input type="hidden" {...register('category')} />
+          <Select 
+            onValueChange={(value) => {
+              // This properly sets the value in the form
+              register('category').onChange({
+                target: { name: 'category', value: value }
+              });
+            }}
+          >
             <SelectTrigger id="category" className="w-full rounded-lg border border-gray-300 px-4 py-2">
               <SelectValue placeholder="Select a category" />
             </SelectTrigger>
@@ -118,9 +126,14 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({ className }) => {
         
         <div>
           <Label htmlFor="paymentMethod" className="block text-sm font-medium text-gray-700 mb-1">Payment Method</Label>
+          <input type="hidden" {...register('paymentMethod')} />
           <Select 
             defaultValue="cash"
-            onValueChange={(value) => register('paymentMethod').onChange({ target: { value } })}
+            onValueChange={(value) => {
+              register('paymentMethod').onChange({
+                target: { name: 'paymentMethod', value: value }
+              });
+            }}
           >
             <SelectTrigger id="paymentMethod" className="w-full rounded-lg border border-gray-300 px-4 py-2">
               <SelectValue placeholder="Select payment method" />
