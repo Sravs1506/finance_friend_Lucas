@@ -25,14 +25,15 @@ export const expenses = pgTable("expenses", {
 });
 
 // Create schemas for validation
-// We will customize these fields
-const dateSchema = z.coerce.date();
-const amountSchema = z.coerce.number().positive("Amount must be positive");
-const categorySchema = z.string().min(1, "Category is required");
-const noteSchema = z.string().optional();
-const paymentMethodSchema = z.string().optional();
-
-export const expenseInsertSchema = createInsertSchema(expenses);
+export const expenseInsertSchema = createInsertSchema(expenses, {
+  date: (schema) => z.coerce.date({
+    errorMap: () => ({ message: "Valid date is required" })
+  }),
+  amount: (schema) => z.coerce.number().positive("Amount must be positive"),
+  category: (schema) => z.string().min(1, "Category is required"),
+  note: (schema) => z.string().optional(),
+  paymentMethod: (schema) => z.string().optional()
+});
 
 export const categoryInsertSchema = createInsertSchema(categories);
 
